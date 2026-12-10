@@ -1,0 +1,68 @@
+name: Bug report (visual, performance, VR, or upscaler)
+description: Rendering glitch, frame-time regression, VR tracking/projection issue, or upscaler problem.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: logs
+    attributes:
+      label: edup-next.log
+      description: |
+        Drag and drop `edup-next.log` from a session that showed the problem (next to `EliteDangerous64.exe`, or `%LOCALAPPDATA%\edup-next\edup-next.log` if the game folder is read-only).
+      placeholder: Drag edup-next.log here.
+    validations:
+      required: true
+
+  - type: input
+    id: release-version
+    attributes:
+      label: edup-next release version
+      description: Which `edup-next-<version>.zip` (and optional upscaler packs) are installed?
+      placeholder: 0.1.0 + fsr 2.4.0
+    validations:
+      required: true
+
+  - type: input
+    id: display-mode
+    attributes:
+      label: Flat screen or VR (OpenXR)
+      description: Monitor resolution/refresh rate for flat play, or headset + active OpenXR runtime for VR.
+      placeholder: 2560x1440 165 Hz flat (or HP Reverb G2 via Oasis OpenXR)
+    validations:
+      required: true
+
+  - type: input
+    id: upscaler
+    attributes:
+      label: Anti-aliasing / Upscaler setting
+      description: Which AA / upscaler mode and quality preset are active in Graphics options (Off, SMAA, Native TAA, DLSS, FSR, XeSS, DittoSR)?
+      placeholder: Native TAA, 1.0x supersampling
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: What goes wrong, and how to reproduce it
+      description: |
+        Describe what you see versus what stock D3D11 does (or attach a screenshot / short clip). Where in the game does it happen (cockpit, hangar, planet surface, on-foot concourse, System/Galaxy Map, FSS)?
+    validations:
+      required: true
+
+  - type: textarea
+    id: system
+    attributes:
+      label: System, store, and other mods
+      description: GPU + driver version, CPU, OS (Windows 10/11 or Linux + Proton version), game store (Steam / Epic / Frontier), and any other mods or overlays (`none` if clean).
+      placeholder: |
+        AMD Radeon RX 7900 XTX, Adrenalin 25.3.1
+        Ryzen 7 5800X3D, Windows 11
+        Steam, build 337337, no other mods
+    validations:
+      required: true
+
+  - type: textarea
+    id: anything-else
+    attributes:
+      label: Anything else (optional)
+      description: Any extra context, such as whether toggling an in-game graphics setting makes the issue appear or disappear.

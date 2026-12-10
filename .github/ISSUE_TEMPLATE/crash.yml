@@ -1,0 +1,93 @@
+name: Crash, freeze, or the game will not start
+description: Elite Dangerous closes by itself, hangs on startup, or trips edup-next.backend12.failed.
+title: "[crash] "
+labels: ["bug", "crash"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sorry this is happening. First, so you can play right away:
+
+        * **If the game crashed or was force-closed**, `edup-next` leaves its guard file `edup-next.backend12.failed` next to `EliteDangerous64.exe` (it is removed on a clean exit), so your very next launch automatically falls back to stock Direct3D 11. Delete `edup-next.backend12.failed` to try Direct3D 12 again.
+        * **To turn `edup-next` off at any time**, create an empty file named `edup-next.disable` next to `XINPUT9_1_0.dll` -- or delete `XINPUT9_1_0.dll` from the `elite-dangerous-odyssey-64` folder.
+
+        Before opening the report, **grab `edup-next.log` from the crashed run** (before later launches rotate it). Look next to `EliteDangerous64.exe` first; if the game folder is read-only, check `%LOCALAPPDATA%\edup-next\edup-next.log`.
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: edup-next.log and edup-next.backend12.failed
+      description: |
+        Drag and drop `edup-next.log` here (and `edup-next.prev.log` if `edup-next.log` just rotated).
+        If `edup-next.backend12.failed` exists next to `EliteDangerous64.exe`, drag it in or paste its contents below as well.
+
+        *Privacy note:* `edup-next.log` records your game install folder path and graphics/runtime diagnostics, not account credentials. Glance over it first if local folder names matter to you.
+      placeholder: Drag edup-next.log here, and paste edup-next.backend12.failed contents if present.
+    validations:
+      required: true
+
+  - type: input
+    id: release-version
+    attributes:
+      label: edup-next release version
+      description: Which `edup-next-<version>.zip` did you install? (Also note which optional upscaler packs you extracted, if any.)
+      placeholder: 0.1.0 (plus dlss 310.9.16)
+    validations:
+      required: true
+
+  - type: input
+    id: game-build
+    attributes:
+      label: Game store, platform, and VersionInfo.txt build
+      description: Steam, Epic Games, or Frontier Standalone; Windows 10/11 or Linux/Proton; and the `Version` value in `VersionInfo.txt` next to `EliteDangerous64.exe`.
+      placeholder: Steam on Windows 11, VersionInfo.txt 2026.12.08.337337
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happens
+    attributes:
+      label: What happens, and when
+      description: |
+        How far does the game get -- no window at all, splash screen, main menu, loading into cockpit / on foot, hyperspace jump, or mid-session?
+        Does it happen every time or intermittently? Did a second launch fall back to stock D3D11 via `edup-next.backend12.failed`?
+    validations:
+      required: true
+
+  - type: textarea
+    id: other-mods
+    attributes:
+      label: Other DLL mods or overlays
+      description: |
+        List any other DLLs or mods in `elite-dangerous-odyssey-64` (ED-UP `d3d11.dll` / `openvr_api.dll`, ReShade `dxgi.dll`, EDHM `d3d11.dll` / `d3d11_edhm.dll`, RivaTuner / GPU overlays).
+        Write `none` if the game folder is completely clean besides `edup-next`.
+      placeholder: none
+    validations:
+      required: true
+
+  - type: input
+    id: headset
+    attributes:
+      label: VR headset and OpenXR runtime (or Flat)
+      description: Write `Flat` if playing on a monitor, or name your headset and active OpenXR runtime (SteamVR, Meta Quest Link, Virtual Desktop VDXR, Oasis, Monado/WiVRn).
+      placeholder: Flat (or e.g. Quest 3 via Virtual Desktop VDXR)
+    validations:
+      required: true
+
+  - type: textarea
+    id: system
+    attributes:
+      label: GPU, driver version, and CPU
+      description: Graphics card model and exact display driver version (a driver hang or device removal looks identical to an application crash from the outside).
+      placeholder: |
+        NVIDIA RTX 4080, driver 572.16
+        AMD Ryzen 7 7800X3D
+        Windows 11 24H2
+    validations:
+      required: true
+
+  - type: textarea
+    id: anything-else
+    attributes:
+      label: Anything else (optional)
+      description: Windows Event Viewer Application Error details, Proton version if on Linux/Steam Deck, or recent changes right before the crash started.

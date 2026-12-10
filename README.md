@@ -1,0 +1,100 @@
+# edup-next
+
+Public release repository for **edup-next** -- a Direct3D 12 renderer, native OpenXR VR bridge, and temporal upscaler suite for **Elite Dangerous (Live / Odyssey)**, delivered as a single drop-in DLL (`XINPUT9_1_0.dll`).
+
+> **Alpha software.** `edup-next` replaces the game's renderer and patches the running game in memory. Expect crashes and visual faults. You use it at your own risk, including any action Frontier Developments may take under its EULA or Terms of Use. You can turn it off at any time: see [Disabling, Uninstalling, & Crash Recovery](#disabling-uninstalling--crash-recovery).
+
+## Supported Game Build
+
+- **Supported build:** Elite Dangerous Live / Odyssey **build 337337** (`VersionInfo.txt` `"Version"` field ending in `.337337`, verified on build 337337).
+- **Safe stand-down:** `XINPUT9_1_0.dll` checks that `EliteDangerous64.exe` is the supported build before writing any game memory, and checks each patch site before changing it. On any other build (such as immediately after a game patch), `edup-next` stands down automatically and only forwards XInput controller calls.
+
+## Remove Conflicting Wrappers First
+
+Before installing `edup-next`, remove **ED-UP** (ED Unofficial Patch) and any other D3D11 or DXGI wrapper DLLs from your `elite-dangerous-odyssey-64` folder:
+
+- If you installed ED-UP with its launcher, run **Uninstall** in the ED-UP launcher first. Removing the launcher from Windows' installed apps list does not remove ED-UP from the game folder.
+- Delete any remaining foreign `d3d11.dll` and `dxgi.dll` files (ED-UP, ReShade, 3Dmigoto, or wrapper-based EDHM).
+- If ED-UP's `openvr_api.dll` is still in `Openvr\win64`, delete it and rename `openvr_api_orig.dll` back to `openvr_api.dll`. If there is no `openvr_api_orig.dll`, verify game files in Steam / Epic / Frontier instead.
+
+If a foreign `d3d11.dll` or `dxgi.dll` is in use, `edup-next` does not turn on Direct3D 12, and the game keeps running on Direct3D 11 through that wrapper.
+
+## Download & Install (Windows)
+
+1. Go to [**Releases**](../../releases) and download:
+   - **`edup-next-<version>.zip`** (required core package: `XINPUT9_1_0.dll`, `edup-next-openxr-loader.dll`, `edup-next-openxr-loader.LICENSE.txt`, `README.txt`, `LICENSE.txt`, and `THIRD-PARTY-NOTICES.txt`)
+   - Any optional temporal upscaler packs you want to use (Native TAA and CAS/RCAS sharpening are built into the core zip and need no extra pack; each optional vendor pack ships unmodified vendor runtime DLLs under that vendor's own license inside `edup-next-upscalers\<vendor>\`):
+     - **`edup-next-dlss-<ver>.zip`** -- NVIDIA DLSS (NVIDIA RTX GPUs; NVIDIA RTX SDKs License)
+     - **`edup-next-fsr-<ver>.zip`** -- AMD FidelityFX Super Resolution (AMD / NVIDIA / Intel; AMD FidelityFX SDK Binary Redistribution License -- binary form only, no reverse engineering)
+     - **`edup-next-xess-<ver>.zip`** -- Intel XeSS (Intel / NVIDIA / AMD; Intel Simplified Software License)
+     - **`edup-next-dittosr-<ver>.zip`** -- DittoSR lightweight temporal upscaler (MIT License + third-party notices)
+
+     A release may leave out some of these packs; use the ones attached to it.
+2. Close Elite Dangerous and its launcher.
+3. Open your `elite-dangerous-odyssey-64` folder (where `EliteDangerous64.exe` lives):
+   - **Steam:** `C:\Program Files (x86)\Steam\steamapps\common\Elite Dangerous\Products\elite-dangerous-odyssey-64` (or your Steam library drive)
+   - **Epic Games:** `C:\Program Files\Epic Games\EliteDangerous\Products\elite-dangerous-odyssey-64`
+   - **Frontier Standalone:** `%LOCALAPPDATA%\Frontier_Developments\Products\elite-dangerous-odyssey-64`
+4. Extract **`edup-next-<version>.zip`** directly into `elite-dangerous-odyssey-64` next to `EliteDangerous64.exe`.
+5. *(Optional)* Extract any upscaler zip(s) into the **same** `elite-dangerous-odyssey-64` folder. Each archive unpacks into `edup-next-upscalers\<vendor>\`.
+
+## Install on Linux (Proton)
+
+Proton has been tested on one Linux handheld with an Intel Arc GPU. Other Linux systems, including Steam Deck, are untested.
+
+1. Extract `edup-next-<version>.zip` (and any optional upscaler packs) into `.../steamapps/common/Elite Dangerous/Products/elite-dangerous-odyssey-64`.
+2. In Steam, open **Elite Dangerous -> Properties -> General -> Launch Options** and set:
+
+   ```sh
+   WINEDLLOVERRIDES="xinput9_1_0=n,b" %command%
+   ```
+
+## VR (OpenXR)
+
+VR runs through `edup-next-openxr-loader.dll` on whichever OpenXR runtime is active on your system. Testing has been with SteamVR and Pimax OpenXR, and some with Meta Quest Link and Virtual Desktop. Other OpenXR runtimes are untested. Leave the game's original `openvr_api.dll` untouched.
+
+## Verifying Your Download
+
+Every release attaches a `SHA256SUMS` file covering all release `.zip` archives, and `XINPUT9_1_0.dll` is Authenticode-signed by **CharacterEcho LLC** via Azure Artifact Signing.
+
+- **Verify zip checksums (PowerShell):**
+  ```powershell
+  Get-Content .\SHA256SUMS | ForEach-Object {
+      if ($_ -match '^([0-9a-fA-F]{64})  (.+)$' -and (Test-Path -LiteralPath $Matches[2])) {
+          $got = (Get-FileHash -Algorithm SHA256 -LiteralPath $Matches[2]).Hash.ToLowerInvariant()
+          if ($got -ne $Matches[1].ToLowerInvariant()) { throw "MISMATCH: $($Matches[2])" }
+          Write-Host "OK: $($Matches[2])"
+      }
+  }
+  ```
+- **Verify zip checksums (Linux / Git Bash):**
+  ```sh
+  sha256sum -c --ignore-missing SHA256SUMS
+  ```
+- **Verify Authenticode signature on `XINPUT9_1_0.dll` (Windows PowerShell):**
+  ```powershell
+  Get-AuthenticodeSignature .\XINPUT9_1_0.dll | Format-List Status, StatusMessage, SignerCertificate
+  ```
+  `Status` should read `Valid` with a timestamped signer certificate for `CharacterEcho LLC` (`O=CharacterEcho LLC`).
+
+## Disabling, Uninstalling, & Crash Recovery
+
+- **Temporary disable:** Create an empty file named `edup-next.disable` next to `XINPUT9_1_0.dll`. Delete it to re-enable `edup-next`.
+- **Sticky crash guard (`edup-next.backend12.failed`):** When Direct3D 12 starts, `edup-next` creates `edup-next.backend12.failed` next to `EliteDangerous64.exe` and removes it on a clean exit. If the game crashes, hangs, or is force-closed (Task Manager / Steam Stop), the marker stays on disk and keeps subsequent launches on stock Direct3D 11 so you never get stuck in a crash loop. Delete `edup-next.backend12.failed` to re-enable Direct3D 12.
+- **Uninstall:** With the game closed, delete `XINPUT9_1_0.dll`, `edup-next-openxr-loader.dll`, `edup-next-openxr-loader.LICENSE.txt`, `README.txt`, `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt`, `edup-next-upscalers\`, `edup-next.log`, `edup-next.prev.log`, `edup-next.backend12.failed`, and `edup-next.disable` from `elite-dangerous-odyssey-64` (and, for a clean slate, `%LOCALAPPDATA%\edup-next\`, which holds saved settings, caches, and fallback logs).
+
+## Reporting Crashes & Bugs
+
+Open an issue on the [**Issues**](../../issues) tab using the **Crash** or **Bug Report** form, and attach **`edup-next.log`**:
+
+- `edup-next.log` is written next to `EliteDangerous64.exe` (or falls back to `%LOCALAPPDATA%\edup-next\edup-next.log` if the game folder is not writable).
+- `edup-next.log` rotates at game startup when 16 MiB or larger (`edup-next.log` -> `edup-next.prev.log`, keeping at most two logs across sessions).
+- If `edup-next.backend12.failed` exists, include it or paste its contents in the crash report.
+
+## License (Proprietary -- Not Open Source)
+
+`edup-next` is proprietary, closed-source software owned by **CharacterEcho LLC** (All Rights Reserved). It is **not** open source. Source code is available for review by Frontier Developments plc upon request.
+
+- Official compiled binaries distributed through this repository are licensed solely for personal, non-commercial use under [LICENSE](LICENSE). Redistribution, re-hosting, modification, commercial use, and reverse engineering are prohibited except as stated in `LICENSE`.
+- Bundled and optional third-party components (Khronos OpenXR Loader and optional NVIDIA / AMD / Intel / DittoSR upscaler packs) remain governed by their own respective licenses as listed in `THIRD-PARTY-NOTICES.txt` and each package's license files.
+- **No affiliation / Frontier EULA:** Not affiliated with, endorsed by, sponsored by, or supported by Frontier Developments plc, Valve Corporation, Microsoft Corporation, NVIDIA Corporation, Advanced Micro Devices, Inc., Intel Corporation, or The Khronos Group Inc. *Elite Dangerous* is a trademark and copyrighted work of Frontier Developments plc; no Frontier code or game assets are distributed here. Users remain solely responsible for complying with Frontier Developments plc's EULA and Terms of Use.

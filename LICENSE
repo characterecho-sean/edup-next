@@ -1,0 +1,115 @@
+edup-next End-User Binary License (Proprietary -- Not Open Source)
+==================================================================
+
+Copyright (c) 2026 CharacterEcho LLC. All rights reserved.
+
+This software is proprietary, closed-source software owned by CharacterEcho
+LLC. It is NOT open source. No source code license is granted.
+
+1. Ownership and Reservation of Rights
+CharacterEcho LLC retains all right, title, and interest (including all
+copyright, patent, trade secret, trademark, and other intellectual property
+rights) in and to the edup-next software ("the Software") and its unpublished
+source code. All rights not expressly granted to you in this License are
+reserved by CharacterEcho LLC. No implied licenses are granted.
+
+2. License Grant (Personal, Non-Commercial Use Only)
+Subject to your compliance with this License, CharacterEcho LLC grants you a
+revocable, non-exclusive, non-transferable, non-sublicensable, royalty-free
+license to download, install, and run the unmodified compiled Software solely
+for your own personal, non-commercial use with a lawfully obtained copy of
+Elite Dangerous. You may keep local archival or backup copies of the official
+release archive solely for your own personal use.
+
+3. Restrictions
+Except as expressly permitted by this License, by prior written permission from
+CharacterEcho LLC, or to the extent a restriction below is prohibited by
+mandatory applicable law, you may not:
+  (a) redistribute, re-host, mirror, publish, upload, sublicense, sell, rent,
+      lease, or bundle the Software (including in modpacks, installers, or
+      third-party download repositories) or any modified version of it;
+  (b) use the Software for any commercial purpose;
+  (c) modify, patch, tamper with, or remove digital signatures, copyright
+      notices, license files, or third-party attribution notices from the
+      Software; or
+  (d) reverse engineer, decompile, disassemble, or attempt to derive source
+      code from the Software.
+
+4. Termination
+This License terminates automatically without notice if you fail to comply with
+any of its terms. Upon termination, you must immediately cease using the
+Software and delete all copies of it in your possession or control.
+
+5. Third-Party Components
+This distribution includes or interoperates with separately licensed
+third-party software components (including the bundled Khronos OpenXR Loader
+and optional third-party upscaler runtime packs). Those components are governed
+by their own respective license terms as set forth in
+THIRD-PARTY-NOTICES.txt, edup-next-openxr-loader.LICENSE.txt, and the license
+files inside each optional edup-next-upscalers/<vendor>/ package. Nothing in
+this License restricts your rights under applicable open-source licenses for
+those third-party components.
+
+NVIDIA DLSS runtime. The following terms also apply to the NVIDIA software in
+the optional DLSS pack (the "NVIDIA Software"). They add to, and do not
+replace, the NVIDIA RTX SDKs License included in that pack.
+  (a) You may use the NVIDIA Software only as part of the Software, and only on
+      systems with NVIDIA GPUs.
+  (b) You may not sell, rent, sublicense, transfer, or distribute the NVIDIA
+      Software, either on its own or with other software, or copy it except as
+      needed to install it and keep a personal backup.
+  (c) You may not modify the NVIDIA Software or create derivative works of it,
+      reverse engineer, decompile, or disassemble it, remove its copyright or
+      other proprietary notices, or bypass any technical limitation or security
+      mechanism in it.
+  (d) You may not use the NVIDIA Software in any system where its use or
+      failure can reasonably be expected to result in personal injury, death,
+      or catastrophic loss.
+  (e) You must comply with all applicable United States and international
+      export laws when using the NVIDIA Software.
+  (f) NVIDIA may update the NVIDIA Software on your system over the air.
+  (g) NVIDIA Corporation and its suppliers retain all right, title, and
+      interest in the NVIDIA Software. To the maximum extent permitted by
+      applicable law, they provide it without any warranty and are not liable
+      for any damages arising from it.
+NVIDIA Corporation is a third-party beneficiary of these terms and may enforce
+them.
+
+6. Trademarks, No Affiliation, and Elite Dangerous EULA
+Elite Dangerous and Frontier Developments are trademarks or registered
+trademarks, and Elite Dangerous is the copyrighted work, of Frontier
+Developments plc. No Frontier Developments code, game assets, or files are
+distributed with the Software. edup-next and CharacterEcho LLC are independent
+and are not affiliated with, sponsored by, endorsed by, or supported by
+Frontier Developments plc, Valve Corporation, Microsoft Corporation, NVIDIA
+Corporation, Advanced Micro Devices, Inc., Intel Corporation, or The Khronos
+Group Inc. Nothing in this License grants any rights to Elite Dangerous or
+modifies Frontier Developments plc's End User Licence Agreement (EULA) or
+Terms of Use; you remain solely responsible for complying with Frontier's EULA
+and Terms of Use when using the Software.
+
+7. Feedback
+If you voluntarily submit bug reports, crash logs, diagnostics, or suggestions
+regarding the Software (for example, through the public issue tracker), you
+grant CharacterEcho LLC a perpetual, worldwide, royalty-free, irrevocable
+license to use and incorporate that feedback without restriction or obligation.
+
+8. Disclaimer of Warranty
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. YOU USE THE
+SOFTWARE AT YOUR OWN RISK.
+
+9. Limitation of Liability
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL
+CHARACTERECHO LLC OR ITS AUTHORS, CONTRIBUTORS, OR LICENSORS BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, WITHOUT LIMITATION, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES,
+LOSS OF USE, LOSS OF DATA, ACCOUNT ACTIONS, OR COMPUTER FAILURE OR
+MALFUNCTION) ARISING IN ANY WAY OUT OF THE USE OF OR INABILITY TO USE THE
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+10. Severability
+If any provision of this License is held invalid or unenforceable under
+applicable law, that provision shall be enforced to the maximum extent
+permissible and the remaining provisions shall remain in full force and effect.
