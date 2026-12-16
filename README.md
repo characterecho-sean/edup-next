@@ -14,10 +14,10 @@ Public release repository for **edup-next** -- a Direct3D 12 renderer, native Op
 Before installing `edup-next`, remove **ED-UP** (ED Unofficial Patch) and any other D3D11 or DXGI wrapper DLLs from your `elite-dangerous-odyssey-64` folder:
 
 - If you installed ED-UP with its launcher, run **Uninstall** in the ED-UP launcher first. Removing the launcher from Windows' installed apps list does not remove ED-UP from the game folder.
-- Delete any remaining foreign `d3d11.dll` and `dxgi.dll` files (ED-UP, ReShade, 3Dmigoto, or wrapper-based EDHM).
+- Delete any remaining foreign `d3d11.dll` and `dxgi.dll` files (ED-UP, ReShade, 3Dmigoto, or wrapper-based EDHM). ED-UP must still be uninstalled: even when its `d3d11.dll` is ignored, it starts with the game and keeps changing it, VR Supersampling included. A wrapper-based mod such as EDHM has no effect under Direct3D 12.
 - If ED-UP's `openvr_api.dll` is still in `Openvr\win64`, delete it and rename `openvr_api_orig.dll` back to `openvr_api.dll`. If there is no `openvr_api_orig.dll`, verify game files in Steam / Epic / Frontier instead.
 
-If a foreign `d3d11.dll` or `dxgi.dll` is in use, `edup-next` does not turn on Direct3D 12, and the game keeps running on Direct3D 11 through that wrapper.
+A leftover `d3d11.dll` no longer makes `edup-next` stand down in most cases: it ignores that file and uses Windows' own Direct3D 11 (the game still loads the leftover DLL, so anything it hooked or patched when it loaded stays active). A foreign `dxgi.dll` still does: `edup-next` does not turn on Direct3D 12, and the game keeps running on Direct3D 11 through that wrapper.
 
 ## Download & Install (Windows)
 
@@ -81,14 +81,16 @@ Every release attaches a `SHA256SUMS` file covering all release `.zip` archives,
 
 - **Temporary disable:** Create an empty file named `edup-next.disable` next to `XINPUT9_1_0.dll`. Delete it to re-enable `edup-next`.
 - **Sticky crash guard (`edup-next.backend12.failed`):** When Direct3D 12 starts, `edup-next` creates `edup-next.backend12.failed` next to `EliteDangerous64.exe` and removes it on a clean exit. If the game crashes, hangs, or is force-closed (Task Manager / Steam Stop), the marker stays on disk and keeps subsequent launches on stock Direct3D 11 so you never get stuck in a crash loop. Delete `edup-next.backend12.failed` to re-enable Direct3D 12.
-- **Uninstall:** With the game closed, delete `XINPUT9_1_0.dll`, `edup-next-openxr-loader.dll`, `edup-next-openxr-loader.LICENSE.txt`, `README.txt`, `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt`, `edup-next-upscalers\`, `edup-next.log`, `edup-next.prev.log`, `edup-next.backend12.failed`, and `edup-next.disable` from `elite-dangerous-odyssey-64` (and, for a clean slate, `%LOCALAPPDATA%\edup-next\`, which holds saved settings, caches, and fallback logs).
+- **Uninstall:** With the game closed, delete `XINPUT9_1_0.dll`, `edup-next-openxr-loader.dll`, `edup-next-openxr-loader.LICENSE.txt`, `README.txt`, `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt`, `edup-next-upscalers\`, `edup-next-logs\`, `edup-next.log-cap`, `edup-next.log-keep`, `edup-next.backend12.failed`, and `edup-next.disable` (plus `edup-next.log` and `edup-next.prev.log` if an earlier version left them) from `elite-dangerous-odyssey-64` (and, for a clean slate, `%LOCALAPPDATA%\edup-next\`, which holds saved settings, caches, and fallback logs).
 
 ## Reporting Crashes & Bugs
 
-Open an issue on the [**Issues**](../../issues) tab using the **Crash** or **Bug Report** form, and attach **`edup-next.log`**:
+Open an issue on the [**Issues**](../../issues) tab using the **Crash** or **Bug Report** form, and attach the whole **`edup-next-logs` folder, zipped**:
 
-- `edup-next.log` is written next to `EliteDangerous64.exe` (or falls back to `%LOCALAPPDATA%\edup-next\edup-next.log` if the game folder is not writable).
-- `edup-next.log` rotates at game startup when 16 MiB or larger (`edup-next.log` -> `edup-next.prev.log`, keeping at most two logs across sessions).
+- The folder is next to `EliteDangerous64.exe` (or `%LOCALAPPDATA%\edup-next\logs` if the game folder is not writable).
+- By default only the current game session and the previous one are kept. A launch that lasts under a minute does not count as a session; the newest two of those are kept as well. Zip the folder soon after the problem: later launches delete it.
+- To keep more, create `edup-next.log-keep` next to `XINPUT9_1_0.dll` holding the number of game sessions (2 to 64). It is a plain text file holding only the number; if you use Notepad, check that it did not add `.txt` to the name.
+- The folder is limited to 16 MiB, or 8 MiB for each session kept. A file named `edup-next.log-cap` holding a number of MiB from 4 to 1024 replaces that limit.
 - If `edup-next.backend12.failed` exists, include it or paste its contents in the crash report.
 
 ## License (Proprietary -- Not Open Source)
