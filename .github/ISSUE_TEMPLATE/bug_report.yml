@@ -6,10 +6,10 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: edup-next.log
+      label: edup-next-logs folder (zipped)
       description: |
-        Drag and drop `edup-next.log` from a session that showed the problem (next to `EliteDangerous64.exe`, or `%LOCALAPPDATA%\edup-next\edup-next.log` if the game folder is read-only).
-      placeholder: Drag edup-next.log here.
+        Zip the whole `edup-next-logs` folder and drag the zip here. It is next to `EliteDangerous64.exe` (or `%LOCALAPPDATA%\edup-next\logs` if the game folder is read-only). Only the current and the previous game session are kept (launches under a minute do not count), so zip it soon after seeing the problem, before you play again.
+      placeholder: Drag the zipped edup-next-logs folder here.
     validations:
       required: true
 
