@@ -57,7 +57,7 @@ body:
       placeholder: |
         AMD Radeon RX 7900 XTX, Adrenalin 25.3.1
         Ryzen 7 5800X3D, Windows 11
-        Steam, build 337337, no other mods
+        Steam, build 337574, no other mods
     validations:
       required: true
 

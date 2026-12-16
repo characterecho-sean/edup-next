@@ -40,7 +40,7 @@ body:
     attributes:
       label: Game store, platform, and VersionInfo.txt build
       description: Steam, Epic Games, or Frontier Standalone; Windows 10/11 or Linux/Proton; and the `Version` value in `VersionInfo.txt` next to `EliteDangerous64.exe`.
-      placeholder: Steam on Windows 11, VersionInfo.txt 2026.12.08.337337
+      placeholder: Steam on Windows 11, VersionInfo.txt 2026.12.14.337574
     validations:
       required: true
 
