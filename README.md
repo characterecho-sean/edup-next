@@ -6,7 +6,7 @@ Public release repository for **edup-next** -- a Direct3D 12 renderer, native Op
 
 ## Supported Game Build
 
-- **Supported build:** Elite Dangerous Live / Odyssey **build 337574** (`VersionInfo.txt` `"Version"` field ending in `.337574`, verified on build 337574).
+- **Supported build:** Elite Dangerous Live / Odyssey **build 337764** (`VersionInfo.txt` `"Version"` field ending in `.337764`).
 - **Safe stand-down:** `XINPUT9_1_0.dll` checks that `EliteDangerous64.exe` is the supported build before writing any game memory, and checks each patch site before changing it. On any other build (such as immediately after a game patch), `edup-next` stands down automatically and only forwards XInput controller calls.
 
 ## Remove Conflicting Wrappers First
