@@ -22,7 +22,7 @@ A leftover `d3d11.dll` no longer makes `edup-next` stand down in most cases: it 
 ## Download & Install (Windows)
 
 1. Go to [**Releases**](../../releases) and download:
-   - **`edup-next-<version>.zip`** (required core package: `XINPUT9_1_0.dll`, `edup-next-openxr-loader.dll`, `edup-next-openxr-loader.LICENSE.txt`, `README.txt`, `LICENSE.txt`, and `THIRD-PARTY-NOTICES.txt`)
+   - **`edup-next-<version>.zip`** (required core package: `XINPUT9_1_0.dll`, `edup-next-openxr-loader.dll`, `edup-next-openxr-loader.LICENSE.txt`, `edup-next-dxil\` containing `edup-next-dxil-worker.exe`, `dxilconv.dll`, `dxcompiler.dll`, `dxil.dll`, `LICENSE-LLVM.txt`, `LICENSE-MS.txt`, `dxilconv-LICENSE.txt`, and `dxilconv-ThirdPartyNotices.txt`, plus `README.txt`, `LICENSE.txt`, and `THIRD-PARTY-NOTICES.txt`)
    - Any optional temporal upscaler packs you want to use (Native TAA and CAS/RCAS sharpening are built into the core zip and need no extra pack; each optional vendor pack ships unmodified vendor runtime DLLs under that vendor's own license inside `edup-next-upscalers\<vendor>\`):
      - **`edup-next-dlss-<ver>.zip`** -- NVIDIA DLSS (NVIDIA RTX GPUs; NVIDIA RTX SDKs License)
      - **`edup-next-fsr-<ver>.zip`** -- AMD FidelityFX Super Resolution (AMD / NVIDIA / Intel; AMD FidelityFX SDK Binary Redistribution License -- binary form only, no reverse engineering)
@@ -55,7 +55,10 @@ VR runs through `edup-next-openxr-loader.dll` on whichever OpenXR runtime is act
 
 ## Verifying Your Download
 
-Every release attaches a `SHA256SUMS` file covering all release `.zip` archives, and `XINPUT9_1_0.dll` is Authenticode-signed by **CharacterEcho LLC** via Azure Artifact Signing.
+Every release attaches a `SHA256SUMS` file covering all release `.zip` archives. Core binaries are Authenticode-signed:
+
+- **CharacterEcho LLC** (Azure Artifact Signing): `XINPUT9_1_0.dll`, `edup-next-dxil\edup-next-dxil-worker.exe`, and `edup-next-dxil\dxilconv.dll`
+- **Microsoft Corporation**: `edup-next-dxil\dxcompiler.dll` and `edup-next-dxil\dxil.dll`
 
 - **Verify zip checksums (PowerShell):**
   ```powershell
@@ -71,17 +74,17 @@ Every release attaches a `SHA256SUMS` file covering all release `.zip` archives,
   ```sh
   sha256sum -c --ignore-missing SHA256SUMS
   ```
-- **Verify Authenticode signature on `XINPUT9_1_0.dll` (Windows PowerShell):**
+- **Verify Authenticode signatures on core binaries (Windows PowerShell):**
   ```powershell
-  Get-AuthenticodeSignature .\XINPUT9_1_0.dll | Format-List Status, StatusMessage, SignerCertificate
+  Get-AuthenticodeSignature .\XINPUT9_1_0.dll, .\edup-next-dxil\edup-next-dxil-worker.exe, .\edup-next-dxil\dxilconv.dll, .\edup-next-dxil\dxcompiler.dll, .\edup-next-dxil\dxil.dll | Format-List Path, Status, StatusMessage, SignerCertificate
   ```
-  `Status` should read `Valid` with a timestamped signer certificate for `CharacterEcho LLC` (`O=CharacterEcho LLC`).
+  `Status` should read `Valid` with a timestamped signer certificate (`O=CharacterEcho LLC` for `XINPUT9_1_0.dll`, `edup-next-dxil-worker.exe`, and `dxilconv.dll`; `Microsoft Corporation` for `dxcompiler.dll` and `dxil.dll`).
 
 ## Disabling, Uninstalling, & Crash Recovery
 
 - **Temporary disable:** Create an empty file named `edup-next.disable` next to `XINPUT9_1_0.dll`. Delete it to re-enable `edup-next`.
 - **Sticky crash guard (`edup-next.backend12.failed`):** When Direct3D 12 starts, `edup-next` creates `edup-next.backend12.failed` next to `EliteDangerous64.exe` and removes it on a clean exit. If the game crashes, hangs, or is force-closed (Task Manager / Steam Stop), the marker stays on disk and keeps subsequent launches on stock Direct3D 11 so you never get stuck in a crash loop. Delete `edup-next.backend12.failed` to re-enable Direct3D 12.
-- **Uninstall:** With the game closed, delete `XINPUT9_1_0.dll`, `edup-next-openxr-loader.dll`, `edup-next-openxr-loader.LICENSE.txt`, `README.txt`, `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt`, `edup-next-upscalers\`, `edup-next-logs\`, `edup-next.log-cap`, `edup-next.log-keep`, `edup-next.backend12.failed`, and `edup-next.disable` (plus `edup-next.log` and `edup-next.prev.log` if an earlier version left them) from `elite-dangerous-odyssey-64` (and, for a clean slate, `%LOCALAPPDATA%\edup-next\`, which holds saved settings, caches, and fallback logs).
+- **Uninstall:** With the game closed, delete `XINPUT9_1_0.dll`, `edup-next-dxil\`, `edup-next-openxr-loader.dll`, `edup-next-openxr-loader.LICENSE.txt`, `README.txt`, `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt`, `edup-next-upscalers\`, `edup-next-logs\`, `edup-next.log-cap`, `edup-next.log-keep`, `edup-next.backend12.failed`, and `edup-next.disable` (plus `edup-next.log` and `edup-next.prev.log` if an earlier version left them) from `elite-dangerous-odyssey-64` (and, for a clean slate, `%LOCALAPPDATA%\edup-next\`, which holds saved settings, caches, and fallback logs).
 
 ## Reporting Crashes & Bugs
 
@@ -98,5 +101,5 @@ Open an issue on the [**Issues**](../../issues) tab using the **Crash** or **Bug
 `edup-next` is proprietary, closed-source software owned by **CharacterEcho LLC** (All Rights Reserved). It is **not** open source. Source code is available for review by Frontier Developments plc upon request.
 
 - Official compiled binaries distributed through this repository are licensed solely for personal, non-commercial use under [LICENSE](LICENSE). Redistribution, re-hosting, modification, commercial use, and reverse engineering are prohibited except as stated in `LICENSE`.
-- Bundled and optional third-party components (Khronos OpenXR Loader and optional NVIDIA / AMD / Intel / DittoSR upscaler packs) remain governed by their own respective licenses as listed in `THIRD-PARTY-NOTICES.txt` and each package's license files.
+- Bundled and optional third-party components (Khronos OpenXR Loader, Microsoft DirectX Shader Compiler / DXIL runtime components in `edup-next-dxil\`, and optional NVIDIA / AMD / Intel / DittoSR upscaler packs) remain governed by their own respective licenses as listed in `THIRD-PARTY-NOTICES.txt` and each package's license files. Use of `edup-next-dxil\dxil.dll` (Microsoft's DXIL validator) is subject to `edup-next-dxil\LICENSE-MS.txt`; installing `edup-next` means you agree to it.
 - **No affiliation / Frontier EULA:** Not affiliated with, endorsed by, sponsored by, or supported by Frontier Developments plc, Valve Corporation, Microsoft Corporation, NVIDIA Corporation, Advanced Micro Devices, Inc., Intel Corporation, or The Khronos Group Inc. *Elite Dangerous* is a trademark and copyrighted work of Frontier Developments plc; no Frontier code or game assets are distributed here. Users remain solely responsible for complying with Frontier Developments plc's EULA and Terms of Use.
