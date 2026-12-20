@@ -42,13 +42,23 @@ Software and delete all copies of it in your possession or control.
 
 5. Third-Party Components
 This distribution includes or interoperates with separately licensed
-third-party software components (including the bundled Khronos OpenXR Loader
-and optional third-party upscaler runtime packs). Those components are governed
-by their own respective license terms as set forth in
-THIRD-PARTY-NOTICES.txt, edup-next-openxr-loader.LICENSE.txt, and the license
-files inside each optional edup-next-upscalers/<vendor>/ package. Nothing in
-this License restricts your rights under applicable open-source licenses for
-those third-party components.
+third-party software components (including the bundled Khronos OpenXR Loader,
+the bundled Microsoft DirectX Shader Compiler / DXIL runtime components
+dxcompiler.dll, dxilconv.dll, and dxil.dll in edup-next-dxil/, and optional
+third-party upscaler runtime packs). Those components are governed by their own
+respective license terms as set forth in THIRD-PARTY-NOTICES.txt,
+edup-next-openxr-loader.LICENSE.txt, edup-next-dxil/LICENSE-LLVM.txt,
+edup-next-dxil/LICENSE-MS.txt, edup-next-dxil/dxilconv-LICENSE.txt,
+edup-next-dxil/dxilconv-ThirdPartyNotices.txt, and the license files inside
+each optional edup-next-upscalers/<vendor>/ package.
+(edup-next-dxil/edup-next-dxil-worker.exe is proprietary CharacterEcho LLC
+software governed by this License.) Nothing in this License restricts your
+rights under applicable open-source licenses for those third-party components.
+
+Microsoft DXIL validator. Your use of edup-next-dxil/dxil.dll is subject to
+the Microsoft license terms in edup-next-dxil/LICENSE-MS.txt. By installing
+edup-next you agree to those terms for that file. It is provided only for use
+with edup-next and may not be separated from it or redistributed on its own.
 
 NVIDIA DLSS runtime. The following terms also apply to the NVIDIA software in
 the optional DLSS pack (the "NVIDIA Software"). They add to, and do not
