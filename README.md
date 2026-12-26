@@ -53,6 +53,10 @@ Proton has been tested on one Linux handheld with an Intel Arc GPU. Other Linux 
 
 VR runs through `edup-next-openxr-loader.dll` on whichever OpenXR runtime is active on your system. Testing has been with SteamVR and Pimax OpenXR, and some with Meta Quest Link and Virtual Desktop. Other OpenXR runtimes are untested. Leave the game's original `openvr_api.dll` untouched.
 
+## VRAM & Graphics Settings
+
+If you are tuning settings for a 6 GB, 8 GB, 12 GB, or 16 GB GPU (flat screen or VR) — or wondering why lowering Texture Quality barely changes your VRAM monitor — see the [VRAM & Graphics Settings Guide](VRAM_GUIDE.md).
+
 ## Verifying Your Download
 
 Every release attaches a `SHA256SUMS` file covering all release `.zip` archives. Core binaries are Authenticode-signed:
