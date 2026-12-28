@@ -13,6 +13,8 @@ body:
 
         Before opening the report, **zip the whole `edup-next-logs` folder**. Do it soon: only the current and the previous game session are kept, so if the relaunch on Direct3D 11 runs for over a minute, the launch after it deletes the crashed one. (A launch under a minute does not count; the newest two of those are kept as well.) Look next to `EliteDangerous64.exe` first; if the game folder is read-only, check `%LOCALAPPDATA%\edup-next\logs`.
 
+        > **Security notice:** Official `edup-next` builds are **only** published on the [**Releases**](../../releases) page and are Authenticode-signed by **CharacterEcho LLC**. Never download `.zip`/`.exe`/`.dll` files, password-protected archives, or PowerShell/shell commands posted by commenters on your issue. See [SECURITY.md](../../blob/main/SECURITY.md).
+
   - type: textarea
     id: logs
     attributes:

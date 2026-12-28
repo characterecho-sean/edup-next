@@ -1,0 +1,64 @@
+name: Lock Closed Issues
+
+on:
+  schedule:
+    # Run daily at 04:17 UTC
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  lock-closed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      issues: write
+    steps:
+      - name: Lock closed issues inactive for 14 days
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const LOCK_AFTER_DAYS = 14;
+            const MAX_LOCKS_PER_RUN = 50;
+            const cutoffMs = Date.now() - LOCK_AFTER_DAYS * 24 * 60 * 60 * 1000;
+
+            let lockedCount = 0;
+            for await (const response of github.paginate.iterator(
+              github.rest.issues.listForRepo,
+              {
+                owner,
+                repo,
+                state: 'closed',
+                sort: 'updated',
+                direction: 'asc',
+                per_page: 100,
+              }
+            )) {
+              for (const issue of response.data) {
+                if (issue.pull_request) continue;
+                if (issue.locked) continue;
+                const updatedMs = Date.parse(issue.updated_at);
+                if (Number.isNaN(updatedMs)) continue;
+                if (updatedMs > cutoffMs) {
+                  // Sorted ascending by updated_at; remaining issues are newer than cutoff.
+                  core.info(`Locked ${lockedCount} closed issue(s).`);
+                  return;
+                }
+                const lockReason = issue.state_reason === 'not_planned' ? 'off-topic' : 'resolved';
+                await github.rest.issues.lock({
+                  owner,
+                  repo,
+                  issue_number: issue.number,
+                  lock_reason: lockReason,
+                });
+                lockedCount += 1;
+                core.info(`Locked closed issue #${issue.number} (${lockReason})`);
+                if (lockedCount >= MAX_LOCKS_PER_RUN) {
+                  core.info(`Reached per-run lock cap (${MAX_LOCKS_PER_RUN}).`);
+                  return;
+                }
+              }
+            }
+            core.info(`Locked ${lockedCount} closed issue(s).`);

@@ -92,6 +92,8 @@ Every release attaches a `SHA256SUMS` file covering all release `.zip` archives.
 
 ## Reporting Crashes & Bugs
 
+> **Security warning (beware of malware bots):** Official `edup-next` builds are published **only** on the [**Releases**](../../releases) page and are Authenticode-signed by **CharacterEcho LLC**. Never download `.zip`/`.exe`/`.dll` files, password-protected archives, or PowerShell/terminal commands posted by commenters on issues. See [SECURITY.md](SECURITY.md).
+
 Open an issue on the [**Issues**](../../issues) tab using the **Crash** or **Bug Report** form, and attach the whole **`edup-next-logs` folder, zipped**:
 
 - The folder is next to `EliteDangerous64.exe` (or `%LOCALAPPDATA%\edup-next\logs` if the game folder is not writable).

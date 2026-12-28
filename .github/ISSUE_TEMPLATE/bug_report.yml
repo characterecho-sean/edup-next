@@ -3,6 +3,11 @@ description: Rendering glitch, frame-time regression, VR tracking/projection iss
 title: "[bug] "
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Security notice:** Official `edup-next` builds are **only** published on the [**Releases**](../../releases) page and are Authenticode-signed by **CharacterEcho LLC**. Never download `.zip`/`.exe`/`.dll` files, password-protected archives, or PowerShell/shell commands posted by commenters on your issue. See [SECURITY.md](../../blob/main/SECURITY.md).
+
   - type: textarea
     id: logs
     attributes:

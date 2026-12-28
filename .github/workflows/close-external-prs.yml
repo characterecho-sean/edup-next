@@ -1,0 +1,104 @@
+name: Close External Pull Requests
+
+on:
+  pull_request_target:
+    types: [opened, reopened, edited]
+
+permissions: {}
+
+jobs:
+  close-external-pr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Check out anti-malware classifier from default branch
+        # Safe: pull_request_target checks out the trusted default branch, never the PR head.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
+
+      - name: Classify pull request text for malware
+        run: |
+          python3 -I -B .github/scripts/anti_malware_guard.py \
+            --event-file "$GITHUB_EVENT_PATH" \
+            --event-name "$GITHUB_EVENT_NAME" \
+            --out "$RUNNER_TEMP/verdict.json"
+
+      - name: Close and lock unsolicited external pull requests
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const trusted = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
+            const pr = context.payload.pull_request;
+            const assoc = String(pr?.author_association || 'NONE').toUpperCase();
+            if (trusted.has(assoc)) {
+              return;
+            }
+            const { owner, repo } = context.repo;
+            const pullNumber = pr.number;
+            const verdict = JSON.parse(fs.readFileSync(path.join(process.env.RUNNER_TEMP, 'verdict.json'), 'utf8'));
+            const isMalware = verdict.action === 'delete';
+
+            const ISSUES_URL = `https://github.com/${owner}/${repo}/issues/new/choose`;
+            const RELEASES_URL = `https://github.com/${owner}/${repo}/releases`;
+            const SECURITY_URL = `https://github.com/${owner}/${repo}/blob/main/SECURITY.md`;
+
+            // Close and lock FIRST so a transient comment error never leaves an external PR open.
+            const updateParams = {
+              owner,
+              repo,
+              pull_number: pullNumber,
+              state: 'closed',
+            };
+            if (isMalware) {
+              updateParams.title = '[Removed by automated anti-malware filter]';
+              updateParams.body = [
+                'This pull request was automatically closed, locked, and cleared by the repository anti-malware filter.',
+                '',
+                `**Security reminder:** Official \`edup-next\` builds are only published on the official [Releases](${RELEASES_URL}) page and are Authenticode-signed by **CharacterEcho LLC**. See [SECURITY.md](${SECURITY_URL}).`,
+              ].join('\n');
+            }
+            await github.rest.pulls.update(updateParams);
+
+            if (!pr.locked) {
+              await github.rest.issues.lock({
+                owner,
+                repo,
+                issue_number: pullNumber,
+                lock_reason: isMalware ? 'spam' : 'off-topic',
+              });
+            }
+
+            if (isMalware) {
+              core.info(`Quarantined malware PR #${pullNumber} reasons=[${(verdict.reasons || []).join(', ')}]`);
+              return;
+            }
+
+            const marker = '<!-- edup-next-pr-closed -->';
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: pullNumber,
+              per_page: 100,
+            });
+            if (!comments.some((c) => (c.body || '').includes(marker))) {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: pullNumber,
+                body: [
+                  marker,
+                  'This repository distributes official compiled releases of `edup-next` (proprietary, closed-source software) and does not accept external pull requests.',
+                  '',
+                  `If you are reporting a bug or crash, please open an issue on the [**Issues**](${ISSUES_URL}) tab using the Crash or Bug Report form.`,
+                ].join('\n'),
+              });
+            }
