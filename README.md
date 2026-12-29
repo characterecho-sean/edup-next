@@ -87,8 +87,9 @@ Every release attaches a `SHA256SUMS` file covering all release `.zip` archives.
 ## Disabling, Uninstalling, & Crash Recovery
 
 - **Temporary disable:** Create an empty file named `edup-next.disable` next to `XINPUT9_1_0.dll`. Delete it to re-enable `edup-next`.
-- **Sticky crash guard (`edup-next.backend12.failed`):** When Direct3D 12 starts, `edup-next` creates `edup-next.backend12.failed` next to `EliteDangerous64.exe` and removes it on a clean exit. If the game crashes, hangs, or is force-closed (Task Manager / Steam Stop), the marker stays on disk and keeps subsequent launches on stock Direct3D 11 so you never get stuck in a crash loop. Delete `edup-next.backend12.failed` to re-enable Direct3D 12.
-- **Uninstall:** With the game closed, delete `XINPUT9_1_0.dll`, `edup-next-dxil\`, `edup-next-openxr-loader.dll`, `edup-next-openxr-loader.LICENSE.txt`, `README.txt`, `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt`, `edup-next-upscalers\`, `edup-next-logs\`, `edup-next.log-cap`, `edup-next.log-keep`, `edup-next.backend12.failed`, and `edup-next.disable` (plus `edup-next.log` and `edup-next.prev.log` if an earlier version left them) from `elite-dangerous-odyssey-64` (and, for a clean slate, `%LOCALAPPDATA%\edup-next\`, which holds saved settings, caches, and fallback logs).
+- **The game crashes or will not start:** Create an empty file named `edup-next.disable` next to `XINPUT9_1_0.dll` to run stock Direct3D 11. `edup-next` does not do this by itself: after a crash, the next launch uses Direct3D 12 again.
+- **HUD preview pictures:** the HUD customizer's preview keeps pictures of your own cockpit panels in `%LOCALAPPDATA%\edup-next\hud-preview\` (they show what your panels show, such as your commander's name, credits and chat). They stay on your PC and you may delete the folder at any time. An empty file named `edup-next.no-hud-preview-library` next to `XINPUT9_1_0.dll` turns them off.
+- **Uninstall:** With the game closed, delete `XINPUT9_1_0.dll`, `edup-next-dxil\`, `edup-next-openxr-loader.dll`, `edup-next-openxr-loader.LICENSE.txt`, `README.txt`, `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt`, `edup-next-upscalers\`, `edup-next-logs\`, `edup-next.log-cap`, `edup-next.log-keep`, and `edup-next.disable` (plus `edup-next.log`, `edup-next.prev.log` and `edup-next.backend12.failed` if an earlier version left them) from `elite-dangerous-odyssey-64` (and, for a clean slate, `%LOCALAPPDATA%\edup-next\`, which holds saved settings, caches, and fallback logs).
 
 ## Reporting Crashes & Bugs
 
@@ -100,7 +101,6 @@ Open an issue on the [**Issues**](../../issues) tab using the **Crash** or **Bug
 - By default only the current game session and the previous one are kept. A launch that lasts under a minute does not count as a session; the newest two of those are kept as well. Zip the folder soon after the problem: later launches delete it.
 - To keep more, create `edup-next.log-keep` next to `XINPUT9_1_0.dll` holding the number of game sessions (2 to 64). It is a plain text file holding only the number; if you use Notepad, check that it did not add `.txt` to the name.
 - The folder is limited to 16 MiB, or 8 MiB for each session kept. A file named `edup-next.log-cap` holding a number of MiB from 4 to 1024 replaces that limit.
-- If `edup-next.backend12.failed` exists, include it or paste its contents in the crash report.
 
 ## License (Proprietary -- Not Open Source)
 
