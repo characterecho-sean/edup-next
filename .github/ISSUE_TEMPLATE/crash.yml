@@ -21,7 +21,7 @@ body:
       description: |
         Drag and drop the zipped `edup-next-logs` folder here.
 
-        *Privacy note:* the logs record your game install folder path and graphics/runtime diagnostics, not account credentials. Glance over them first if local folder names matter to you.
+        *Privacy note:* edup-next replaces your Windows or Linux account name in the paths it writes to its logs. Please glance over the logs before you post them: they can still hold other folder names, or your account name where edup-next does not recognise it.
       placeholder: Drag the zipped edup-next-logs folder here.
     validations:
       required: true

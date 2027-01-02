@@ -51,7 +51,7 @@ Proton has been tested on one Linux handheld with an Intel Arc GPU. Other Linux 
 
 ## VR (OpenXR)
 
-VR runs through `edup-next-openxr-loader.dll` on whichever OpenXR runtime is active on your system. Testing has been with SteamVR and Pimax OpenXR, and some with Meta Quest Link and Virtual Desktop. Other OpenXR runtimes are untested. Leave the game's original `openvr_api.dll` untouched.
+VR runs through `edup-next-openxr-loader.dll` on whichever OpenXR runtime is active on your system. Testing has been with SteamVR and Pimax OpenXR, and some with Meta Quest Link and Virtual Desktop. Other OpenXR runtimes are untested. Leave the game's original `openvr_api.dll` untouched. In VR the full spectrum scanner opens as a panel in your cockpit: the row `VR Panel: FSS` in the Graphics options turns it off, and an empty file `edup-next.no-vr-fss-panel` next to `XINPUT9_1_0.dll` keeps it out.
 
 ## VRAM & Graphics Settings
 
@@ -108,4 +108,4 @@ Open an issue on the [**Issues**](../../issues) tab using the **Crash** or **Bug
 
 - Official compiled binaries distributed through this repository are licensed solely for personal, non-commercial use under [LICENSE](LICENSE). Redistribution, re-hosting, modification, commercial use, and reverse engineering are prohibited except as stated in `LICENSE`.
 - Bundled and optional third-party components (Khronos OpenXR Loader, Microsoft DirectX Shader Compiler / DXIL runtime components in `edup-next-dxil\`, and optional NVIDIA / AMD / Intel / DittoSR upscaler packs) remain governed by their own respective licenses as listed in `THIRD-PARTY-NOTICES.txt` and each package's license files. Use of `edup-next-dxil\dxil.dll` (Microsoft's DXIL validator) is subject to `edup-next-dxil\LICENSE-MS.txt`; installing `edup-next` means you agree to it.
-- **No affiliation / Frontier EULA:** Not affiliated with, endorsed by, sponsored by, or supported by Frontier Developments plc, Valve Corporation, Microsoft Corporation, NVIDIA Corporation, Advanced Micro Devices, Inc., Intel Corporation, or The Khronos Group Inc. *Elite Dangerous* is a trademark and copyrighted work of Frontier Developments plc; no Frontier code or game assets are distributed here. Users remain solely responsible for complying with Frontier Developments plc's EULA and Terms of Use.
+- **No affiliation / Frontier EULA:** Not affiliated with, endorsed by, sponsored by, or supported by Frontier Developments plc, Valve Corporation, Microsoft Corporation, NVIDIA Corporation, Advanced Micro Devices, Inc., Intel Corporation, or The Khronos Group Inc. *Elite Dangerous* is a trademark and copyrighted work of Frontier Developments plc; no files or assets from it are distributed here. Users remain solely responsible for complying with Frontier Developments plc's EULA and Terms of Use.
